@@ -6,6 +6,7 @@ import { io } from "socket.io-client";
 import { useState } from 'react';
 const socket = io(); // Vite proxy will route this to localhost:5000
 import { useEffect } from 'react';
+import Name from './assets/components/name'
 
 const App = () => {
 
@@ -58,6 +59,7 @@ const [chessBoard, setChessBoard] = useState(chess.fen()); // ✅ Starting chess
 
     console.log("Current player role:", playerRole); // Debug log
     return (
+ 
       <div className="board grid grid-cols-8 grid-rows-8 w-full h-full">
         {board.map((row, rowIdx) =>
           row.map((piece, colIdx) => {
@@ -153,7 +155,9 @@ const [chessBoard, setChessBoard] = useState(chess.fen()); // ✅ Starting chess
 
 
   return (
+   
     <div>
+      <Name />
       <div className="w-full h-screen bg-zinc-900 flex justify-center items-center">
         <div className="w-96 h-96 bg-white rounded-lg shadow-md">
           {render()}
